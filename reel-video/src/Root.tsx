@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {ScriptReel} from './ScriptReel';
 import {TransferReel} from './TransferReel';
 import {NewsReel} from './NewsReel';
+import {RomanceReel} from './RomanceReel';
 import {LangSmithReel} from './LangSmithReel';
 import {ClaudeMdReel} from './ClaudeMdReel';
 import {CostReel} from './CostReel';
@@ -113,6 +114,34 @@ export const RemotionRoot: React.FC = () => {
           source: 'Source: Parliament · sector reports',
           accentA: '#DC2626',
           accentB: '#F59E0B',
+        }}
+      />
+      {/* RomanceReel — cinematic motion-graphics teaser treatment for a narrative
+          script: rain/lamp lighting, Ken-Burns push, kinetic shot typography.
+          Not photorealistic footage — Remotion composites, it doesn't generate actors. */}
+      <Composition
+        id="RomanceReel"
+        component={RomanceReel}
+        durationInFrames={300}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={({props}) => {
+          const fps = 30;
+          const voDurS = (props as {voDurS?: number}).voDurS;
+          return {durationInFrames: voDurS ? Math.ceil(voDurS * fps) : 300, fps};
+        }}
+        defaultProps={{
+          eyebrow: 'THE REUNION',
+          shots: [
+            {text: 'A THUD AT THE DOOR.', mood: 'cool'},
+            {text: 'HE KICKS IT OPEN. RAIN POURS IN.', mood: 'flash'},
+            {text: 'HER SHOCK BREAKS INTO JOY. SHE RUNS TO HIM.', mood: 'warm'},
+            {text: 'HE CATCHES HER. THEY KISS IN THE RAIN-LIT DOORWAY.', mood: 'warm'},
+          ],
+          durationsS: [2, 2, 3, 3],
+          accentWarm: '#F3A34D',
+          accentCool: '#6E9FD6',
         }}
       />
       {/* CRAFTED motion graphics (custom easing + layered depth), NO text */}
